@@ -45,6 +45,7 @@ Options:
 1) Copy `.env.example` to `.env` and set `LOGFIRE_TOKEN` (write token from Logfire), plus optional `LOGFIRE_SERVICE_NAME` and `LOGFIRE_ENVIRONMENT`.
 2) Run `./start.sh` (loads `.env`, then runs the CLI). If a token is present, traces/logs are sent to Logfire; otherwise they stay local.
 3) Open Logfire and filter by `service_name`/`environment` to see spans for the QA and evaluation steps.
+4) If you enable LangSmith tracing (default in `.env.example`), set `LANGCHAIN_API_KEY` to avoid 401s from LangSmith.
 
 ## Evals
 

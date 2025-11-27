@@ -14,6 +14,10 @@ else
   echo "Env file '$ENV_FILE' not found. Continuing without loading additional env."
 fi
 
+# Ensure LangSmith OTEL is on so LangChain/LangGraph emit spans for Logfire
+export LANGSMITH_OTEL_ENABLED=${LANGSMITH_OTEL_ENABLED:-true}
+export LANGSMITH_TRACING=${LANGSMITH_TRACING:-true}
+
 # Determine app command: prefer provided args, then APP_CMD env, then default CLI invocation.
 if [[ $# -gt 0 ]]; then
   CMD=("$@")
