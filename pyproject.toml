@@ -1,0 +1,25 @@
+[project]
+name = "assistant"
+version = "0.1.0"
+description = "CLI for local question answering with Ollama and LangGraph/LangChain"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.12.4",
+    "langchain>=1.1.0",
+    "langchain-ollama>=1.0.0",
+    "langgraph>=1.0.4",
+    "typer>=0.20.0",
+    "ollama>=0.6.1",
+    "logfire>=4.15.1",
+    "pydantic-evals[logfire]>=0.4.0",
+]
+
+[project.scripts]
+assistant = "assistant.cli:app"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+exclude = ["evals"]
