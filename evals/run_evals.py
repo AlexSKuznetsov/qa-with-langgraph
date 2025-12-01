@@ -41,7 +41,7 @@ def build_executor() -> AskExecutor:
 def eval_task_fn(executor: AskExecutor) -> Callable[[str], str]:
     def task(question: str) -> str:
         result, _ = executor.ask(question)
-        return result["answer"]
+        return result.answer  # Pydantic model attribute access
 
     return task
 

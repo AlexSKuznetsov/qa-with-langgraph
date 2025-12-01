@@ -5,7 +5,8 @@ from typing import Optional
 import typer
 
 from assistant.config import AskConfig
-from assistant.executor import AskExecutor, print_answer
+from assistant.executor import AskExecutor
+from assistant.utils import print_answer
 
 app = typer.Typer(help="Local question answering using Ollama + Pydantic AI.")
 
